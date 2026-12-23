@@ -306,11 +306,12 @@ pub fn scan_wallpaper_library(
         scan_we_install_projects(install_dir, &mut seen_dirs, &mut result);
     }
 
-    // Automatically scan frame-rust's built-in Free Catalog (`catalog`) and external downloads (`downloads`) roots.
+    // Automatically scan ArgentWallpaper's built-in Free Catalog (`catalog`) and external downloads (`downloads`) roots.
     #[cfg(not(target_os = "linux"))]
-    let app_root = std::env::var_os("LOCALAPPDATA").map(|p| PathBuf::from(p).join("frame-rust"));
+    let app_root =
+        std::env::var_os("LOCALAPPDATA").map(|p| PathBuf::from(p).join("ArgentWallpaper"));
     #[cfg(target_os = "linux")]
-    let app_root = crate::linux_paths::data_home().map(|p| p.join("frame-rust"));
+    let app_root = crate::linux_paths::data_home().map(|p| p.join("ArgentWallpaper"));
     if let Some(app_root) = app_root {
         for sub in ["catalog", "downloads"] {
             let dir = app_root.join(sub);
@@ -514,7 +515,7 @@ mod tests {
         let root = loop {
             let n = NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
             let dir = std::env::temp_dir().join(format!(
-                "frame-rust-library-case-{}-{n}",
+                "ArgentWallpaper-library-case-{}-{n}",
                 std::process::id()
             ));
             match fs::create_dir(&dir) {

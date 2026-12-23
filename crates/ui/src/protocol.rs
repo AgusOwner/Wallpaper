@@ -56,7 +56,7 @@ pub const ZH_CN_JSON: &str = include_str!("../assets/i18n/zh-CN.json");
 /// Embedded Turkish translation catalog (served only when `tr` is selected).
 pub const TR_JSON: &str = include_str!("../assets/i18n/tr.json");
 
-/// Embedded `frame-rust` application logo PNG (used in the UI header and taskbar).
+/// Embedded `ArgentWallpaper` application logo PNG (used in the UI header and taskbar).
 pub const APP_LOGO_PNG: &[u8] = include_bytes!("../assets/logo.png");
 
 /// Embedded cropped bold copper-`F` icon PNG for the 16x16 Windows system tray notification area.
@@ -137,12 +137,12 @@ pub fn serve_ui_request(
     }
 }
 
-/// Directory storing on-disk static JPEG grid thumbnails (`%LOCALAPPDATA%\frame-rust\thumbs`).
+/// Directory storing on-disk static JPEG grid thumbnails (`%LOCALAPPDATA%\ArgentWallpaper\thumbs`).
 fn thumbnail_cache_dir() -> PathBuf {
     let base = std::env::var_os("LOCALAPPDATA")
         .map(PathBuf::from)
         .unwrap_or_else(std::env::temp_dir);
-    base.join("frame-rust").join("thumbs")
+    base.join("ArgentWallpaper").join("thumbs")
 }
 
 /// Computes a compact `<len>_<mtime_secs>` fingerprint for an on-disk preview image.

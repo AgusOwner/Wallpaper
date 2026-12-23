@@ -3,10 +3,10 @@
      xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui"
      xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
   <Package
-    Name="frame-rust"
-    Manufacturer="frame-rust Contributors"
+    Name="ArgentWallpaper"
+    Manufacturer="Argent"
     Version="$(var.Version)"
-    UpgradeCode="A8F4D6C1-3B92-4E75-9D1C-5E2A7F8B4109"
+    UpgradeCode="A1C692E3-E687-5BA8-BBBB-395D1F0EF41C"
     Scope="perUser">
 
     <MajorUpgrade
@@ -16,10 +16,10 @@
     <!-- Suppress Windows Restart Manager's redundant "Files in Use" OK dialogs; CloseApplication handles clean shutdown silently -->
     <Property Id="MSIRESTARTMANAGERCONTROL" Value="Disable" />
 
-    <!-- Cleanly close running frame-rust UI and wallpaper workers without nagging prompts -->
+    <!-- Cleanly close running ArgentWallpaper UI and wallpaper workers without nagging prompts -->
     <util:CloseApplication
       Id="CloseFrameRust"
-      Target="frame-rust.exe"
+      Target="ArgentWallpaper.exe"
       CloseMessage="yes"
       EndSessionMessage="yes"
       TerminateProcess="1"
@@ -40,68 +40,66 @@
 
     <Icon Id="AppIcon.ico" SourceFile="$(var.IconPath)" />
     <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
-    <Property Id="ARPURLINFOABOUT" Value="https://github.com/aliumutidiz/frame-rust" />
-    <Property Id="ARPHELPLINK" Value="https://github.com/aliumutidiz/frame-rust/issues" />
 
     <StandardDirectory Id="LocalAppDataFolder">
       <Directory Id="ProgramsDir" Name="Programs">
-        <Directory Id="INSTALLFOLDER" Name="frame-rust">
+        <Directory Id="INSTALLFOLDER" Name="ArgentWallpaper">
           <Directory Id="BINFOLDER" Name="bin" />
         </Directory>
       </Directory>
     </StandardDirectory>
 
     <StandardDirectory Id="ProgramMenuFolder">
-      <Directory Id="ApplicationProgramsFolder" Name="frame-rust" />
+      <Directory Id="ApplicationProgramsFolder" Name="ArgentWallpaper" />
     </StandardDirectory>
 
     <StandardDirectory Id="DesktopFolder" />
 
     <ComponentGroup Id="ProductFiles" Directory="INSTALLFOLDER">
-      <Component Id="MainExecutable" Guid="B91C8D32-5A40-4F62-8C21-7D3F9E4A1B02">
-        <File Id="FrameRustExe" Source="$(var.StageDir)\frame-rust.exe" KeyPath="yes" />
+      <Component Id="MainExecutable" Guid="CA06F338-E29D-5003-A362-207F69C95EB6">
+        <File Id="FrameRustExe" Source="$(var.StageDir)\ArgentWallpaper.exe" KeyPath="yes" />
       </Component>
-      <Component Id="LicenseFiles" Guid="D84F1E29-6C3A-4B91-8F52-9B6C2D7E3F18">
+      <Component Id="LicenseFiles" Guid="74EDBED5-67A1-5EB2-9241-D55D7EE4D849">
         <File Id="LicenseGpl3" Source="$(var.StageDir)\LICENSE" KeyPath="yes" />
         <File Id="ThirdPartyNotices" Source="$(var.StageDir)\THIRD_PARTY_NOTICES.txt" />
       </Component>
     </ComponentGroup>
 
     <ComponentGroup Id="WorkerFiles" Directory="BINFOLDER">
-      <Component Id="WorkerExecutable" Guid="D53F1A25-8C62-4B94-AF43-9B5C2D6E3F04">
+      <Component Id="WorkerExecutable" Guid="888E29AD-7F1A-539B-803F-837EAB3FDE61">
         <File Id="FrameToolsExe" Source="$(var.StageDir)\bin\frame-tools.exe" KeyPath="yes" />
       </Component>
-      <Component Id="LibMpvRuntime" Guid="E14A7C39-2B85-4D6E-91F2-7C8A3E5B4D09">
+      <Component Id="LibMpvRuntime" Guid="CD09C855-7AC4-517B-BFBB-CCADAA709714">
         <File Id="LibMpvDll" Source="$(var.StageDir)\bin\libmpv-2.dll" KeyPath="yes" />
       </Component>
     </ComponentGroup>
 
     <ComponentGroup Id="Shortcuts">
-      <Component Id="StartMenuShortcut" Directory="ApplicationProgramsFolder" Guid="E64A2B36-9D73-4CA5-B054-AC6D3E7F4A05">
+      <Component Id="StartMenuShortcut" Directory="ApplicationProgramsFolder" Guid="5EECDA3E-8475-57CB-875C-032DDEF846C3">
         <Shortcut
           Id="StartMenuAppShortcut"
-          Name="frame-rust"
+          Name="ArgentWallpaper"
           Description="High-efficiency Windows live wallpaper engine"
-          Target="[INSTALLFOLDER]frame-rust.exe"
+          Target="[INSTALLFOLDER]ArgentWallpaper.exe"
           WorkingDirectory="INSTALLFOLDER"
           Icon="AppIcon.ico" />
         <RemoveFolder Id="CleanStartMenuFolder" Directory="ApplicationProgramsFolder" On="uninstall" />
-        <RegistryValue Root="HKCU" Key="Software\frame-rust" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+        <RegistryValue Root="HKCU" Key="Software\ArgentWallpaper" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
       </Component>
 
-      <Component Id="DesktopShortcut" Directory="DesktopFolder" Guid="F75B3C47-AE84-4DB6-C165-BD7E4F8A5B06">
+      <Component Id="DesktopShortcut" Directory="DesktopFolder" Guid="D8B4D4B1-FBFB-5AD3-941F-6B3D86D13744">
         <Shortcut
           Id="DesktopAppShortcut"
-          Name="frame-rust"
+          Name="ArgentWallpaper"
           Description="High-efficiency Windows live wallpaper engine"
-          Target="[INSTALLFOLDER]frame-rust.exe"
+          Target="[INSTALLFOLDER]ArgentWallpaper.exe"
           WorkingDirectory="INSTALLFOLDER"
           Icon="AppIcon.ico" />
-        <RegistryValue Root="HKCU" Key="Software\frame-rust" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
+        <RegistryValue Root="HKCU" Key="Software\ArgentWallpaper" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
       </Component>
     </ComponentGroup>
 
-    <Feature Id="MainFeature" Title="frame-rust" Level="1">
+    <Feature Id="MainFeature" Title="ArgentWallpaper" Level="1">
       <ComponentGroupRef Id="ProductFiles" />
       <ComponentGroupRef Id="WorkerFiles" />
       <ComponentGroupRef Id="Shortcuts" />
@@ -111,9 +109,9 @@
     <ui:WixUI Id="WixUI_Minimal" />
     <WixVariable Id="WixUILicenseRtf" Value="installer\license.rtf" />
 
-    <!-- Optional "Launch frame-rust" checkbox on the Finish dialog -->
+    <!-- Optional "Launch ArgentWallpaper" checkbox on the Finish dialog -->
     <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
-    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch frame-rust" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch ArgentWallpaper" />
     <Property Id="WixShellExecTarget" Value="[#FrameRustExe]" />
     <CustomAction
       Id="LaunchApplication"

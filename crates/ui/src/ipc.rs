@@ -155,7 +155,7 @@ pub enum UiRequest {
         #[serde(default, rename = "intervalMinutes", alias = "interval_minutes")]
         interval_minutes: Option<u32>,
     },
-    /// Safely delete a downloaded external or catalog wallpaper from `%LOCALAPPDATA%\frame-rust\{downloads,catalog}\`.
+    /// Safely delete a downloaded external or catalog wallpaper from `%LOCALAPPDATA%\ArgentWallpaper\{downloads,catalog}\`.
     DeleteDownloadedWallpaper {
         /// Managed wallpaper directory path on disk.
         path: String,
@@ -386,7 +386,7 @@ pub enum UiRequest {
         /// Target URL.
         url: String,
     },
-    /// Open the `%LOCALAPPDATA%\frame-rust\logs` diagnostics directory in File Explorer.
+    /// Open the `%LOCALAPPDATA%\ArgentWallpaper\logs` diagnostics directory in File Explorer.
     OpenLogsFolder,
     /// Check external `yt-dlp` (and optional `ffmpeg`) availability.
     CheckYtdlp,
@@ -473,7 +473,7 @@ pub struct UiStateSnapshot {
     pub accent: WindowsAccentPalette,
     /// Path to `settings.json` on disk.
     pub config_path: String,
-    /// Compiled `frame-rust` semantic version (e.g. `"1.0.0"`).
+    /// Compiled `ArgentWallpaper` semantic version (e.g. `"1.0.0"`).
     pub app_version: String,
     /// Whether a local Steam Wallpaper Engine installation/workshop folder was detected.
     pub we_installed: bool,
@@ -553,7 +553,7 @@ pub struct UiWallpaperItem {
     pub is_favorite: bool,
     /// Whether this wallpaper was manually imported by the user (can be removed from library).
     pub is_imported: bool,
-    /// Whether this wallpaper resides inside `%LOCALAPPDATA%\frame-rust\{downloads,catalog}\`
+    /// Whether this wallpaper resides inside `%LOCALAPPDATA%\ArgentWallpaper\{downloads,catalog}\`
     /// and can be safely deleted from disk.
     pub is_deletable: bool,
     /// Wallpaper `project.json` tags (e.g. `Anime`, `Landscape`, `Relaxing`).
@@ -1224,8 +1224,8 @@ fn wallpaper_entry_to_ui(
     }
 }
 
-/// Returns `true` strictly when `path` is a child inside `frame-rust`'s own managed
-/// `%LOCALAPPDATA%\frame-rust\downloads\` or `%LOCALAPPDATA%\frame-rust\catalog\` directories,
+/// Returns `true` strictly when `path` is a child inside `ArgentWallpaper`'s own managed
+/// `%LOCALAPPDATA%\ArgentWallpaper\downloads\` or `%LOCALAPPDATA%\ArgentWallpaper\catalog\` directories,
 /// or a Workshop item in a copy kept outside Steam (see [`is_standalone_workshop_copy`]).
 #[must_use]
 pub fn is_managed_deletable_path(path: &Path) -> bool {

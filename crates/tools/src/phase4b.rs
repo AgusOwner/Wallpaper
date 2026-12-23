@@ -573,7 +573,7 @@ pub(crate) fn cmd_run_scene(args: &[String]) -> Result<(), String> {
     )?;
     let rep = bundle.renderer.report();
 
-    println!("=== frame-rust Phase 4b Scene Runner ===");
+    println!("=== ArgentWallpaper Phase 4b Scene Runner ===");
     println!("Scene        : {}", scene_path.display());
     println!("DPI          : {dpi_status:?}");
     println!("Host Mode    : {:?}", host.embed_target().mode);
@@ -643,9 +643,9 @@ pub(crate) fn cmd_run_scene(args: &[String]) -> Result<(), String> {
         .unwrap_or("Scene")
         .to_string();
     let mut tray = if !no_tray {
-        let mut t = SystemTrayIcon::new(&format!("frame-rust — {scene_label}")).ok();
+        let mut t = SystemTrayIcon::new(&format!("ArgentWallpaper — {scene_label}")).ok();
         if let Some(ref mut icon) = t {
-            icon.update_status(false, muted, &format!("frame-rust — {scene_label}"));
+            icon.update_status(false, muted, &format!("ArgentWallpaper — {scene_label}"));
         }
         t
     } else {
@@ -712,7 +712,7 @@ pub(crate) fn cmd_run_scene(args: &[String]) -> Result<(), String> {
                                 manual_paused,
                                 muted,
                                 &format!(
-                                    "frame-rust — {scene_label}{}",
+                                    "ArgentWallpaper — {scene_label}{}",
                                     if manual_paused { " (Paused)" } else { "" }
                                 ),
                             );
@@ -726,7 +726,7 @@ pub(crate) fn cmd_run_scene(args: &[String]) -> Result<(), String> {
                                 manual_paused,
                                 muted,
                                 &format!(
-                                    "frame-rust — {scene_label}{}",
+                                    "ArgentWallpaper — {scene_label}{}",
                                     if muted { " (Muted)" } else { "" }
                                 ),
                             );

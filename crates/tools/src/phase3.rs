@@ -152,7 +152,7 @@ pub fn cmd_run_web(args: &[String]) -> Result<(), String> {
     }
 
     println!(
-        "frame-rust Phase 3 web wallpaper running ({} monitor(s), root=`{}`, entry=`{}`, title={:?}, mode={:?}). Press Ctrl-C to stop.",
+        "ArgentWallpaper Phase 3 web wallpaper running ({} monitor(s), root=`{}`, entry=`{}`, title={:?}, mode={:?}). Press Ctrl-C to stop.",
         views.len(),
         root_dir.display(),
         entry_file,
@@ -326,7 +326,7 @@ body { margin: 0; background: #101828; color: #e2e8f0; font-family: sans-serif; 
             let _ = view.push_media_playback(MediaPlaybackState::Playing);
             let _ = view.push_media_properties(&MediaPropertiesEvent {
                 title: "Smoke Track".to_string(),
-                artist: "frame-rust".to_string(),
+                artist: "ArgentWallpaper".to_string(),
                 ..MediaPropertiesEvent::default()
             });
             let _ = view.forward_mouse_move(100, 120);

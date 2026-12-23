@@ -1,5 +1,5 @@
 //! Zero-dependency native Windows (`WinHttp`) auto-update checker & `.msi` installer launcher
-//! backed by GitHub Releases (`aliumutidiz/frame-rust`).
+//! backed by GitHub Releases (`AgusOwner/Wallpaper`).
 
 use std::ffi::c_void;
 use std::fs;
@@ -21,9 +21,9 @@ use windows::Win32::Networking::WinHttp::{
 use windows::core::PCWSTR;
 
 /// GitHub repository queried for official releases.
-pub const GITHUB_REPO_OWNER: &str = "aliumutidiz";
+pub const GITHUB_REPO_OWNER: &str = "AgusOwner";
 /// GitHub repository name queried for official releases.
-pub const GITHUB_REPO_NAME: &str = "frame-rust";
+pub const GITHUB_REPO_NAME: &str = "Wallpaper";
 /// Current compiled application version (`Cargo.toml`).
 pub const CURRENT_VERSION: &str = env!("CARGO_PKG_VERSION");
 
@@ -146,7 +146,7 @@ pub fn parse_semver(raw: &str) -> Option<SemVer> {
     })
 }
 
-/// Queries GitHub Releases API for the latest official `frame-rust` release.
+/// Queries GitHub Releases API for the latest official `ArgentWallpaper` release.
 #[must_use]
 pub fn check_for_updates() -> UpdateCheckResult {
     let path = format!("/repos/{GITHUB_REPO_OWNER}/{GITHUB_REPO_NAME}/releases/latest");
@@ -267,9 +267,9 @@ pub fn parse_github_release_json(json: &str, current_version: &str) -> UpdateChe
     }
 }
 
-/// Returns `true` when the currently running `frame-rust.exe` appears to be running from a
+/// Returns `true` when the currently running `ArgentWallpaper.exe` appears to be running from a
 /// portable `.zip` extraction rather than the standard per-user MSI install directory
-/// (`%LOCALAPPDATA%\Programs\frame-rust\`, or legacy `%LOCALAPPDATA%\frame-rust\`). Portable
+/// (`%LOCALAPPDATA%\Programs\ArgentWallpaper\`, or legacy `%LOCALAPPDATA%\ArgentWallpaper\`). Portable
 /// builds open the release page instead of running `msiexec` so updating never creates a duplicate
 /// installation.
 #[must_use]
@@ -302,12 +302,12 @@ fn is_portable_exe_path(
     if let Some(la) = local_appdata {
         let base = PathBuf::from(la);
         // Current WiX v5 per-user installer directory (`installer/frame-rust.wxs`).
-        msi_roots.push(base.join("Programs").join("frame-rust"));
+        msi_roots.push(base.join("Programs").join("ArgentWallpaper"));
         // Legacy per-user path.
-        msi_roots.push(base.join("frame-rust"));
+        msi_roots.push(base.join("ArgentWallpaper"));
     }
     if let Some(pf) = program_files {
-        msi_roots.push(PathBuf::from(pf).join("frame-rust"));
+        msi_roots.push(PathBuf::from(pf).join("ArgentWallpaper"));
     }
     if msi_roots.is_empty() {
         return false;
@@ -324,7 +324,7 @@ fn is_portable_exe_path(
 }
 
 /// Downloads a SHA-256-verified `.msi` installer from GitHub Releases into
-/// `%TEMP%\frame-rust-updates\` without launching it yet (so the caller can shut down all
+/// `%TEMP%\ArgentWallpaper-updates\` without launching it yet (so the caller can shut down all
 /// running executables cleanly first).
 pub fn download_msi_with_progress<F>(
     msi_url: &str,
@@ -343,7 +343,7 @@ where
         percent: 0,
         downloaded_bytes: 0,
         total_bytes: expected_total,
-        message: "Connecting to GitHub Releases…".to_string(),
+        message: "Connecting…".to_string(),
     });
 
     let (host, path) = match parse_trusted_github_https_url(msi_url) {
@@ -424,7 +424,7 @@ where
     let safe_name = msi_name
         .and_then(|n| Path::new(n).file_name().and_then(|f| f.to_str()))
         .filter(|n| n.to_ascii_lowercase().ends_with(".msi"))
-        .unwrap_or("frame-rust-update.msi");
+        .unwrap_or("ArgentWallpaper-update.msi");
     let sums_sha = sha256sums_url.and_then(|sums_url| {
         let (shost, spath) = parse_trusted_github_https_url(sums_url).ok()?;
         let sums_bytes = winhttp_https_get_bytes(&shost, &spath, false).ok()?;
@@ -476,7 +476,7 @@ where
         return Err(err);
     }
 
-    let dir = std::env::temp_dir().join("frame-rust-updates");
+    let dir = std::env::temp_dir().join("ArgentWallpaper-updates");
     fs::create_dir_all(&dir)
         .map_err(|e| format!("failed to create update dir `{}`: {e}", dir.display()))?;
     let dest = dir.join(safe_name);
@@ -492,16 +492,16 @@ where
         percent: 100,
         downloaded_bytes: final_total,
         total_bytes: final_total,
-        message: "Closing frame-rust to install update…".to_string(),
+        message: "Closing ArgentWallpaper to install update…".to_string(),
     });
 
     Ok(dest)
 }
 
-/// PowerShell helper script run detached (`CREATE_NO_WINDOW`) after `frame-rust.exe` tears down
+/// PowerShell helper script run detached (`CREATE_NO_WINDOW`) after `ArgentWallpaper.exe` tears down
 /// its workers, tray, and mutex. Waits for `FRAME_UPDATE_PID` and any remaining `frame-tools`
 /// processes to exit so zero files are locked, runs `msiexec.exe /i <msi> /passive /norestart`,
-/// and automatically relaunches the upgraded `frame-rust.exe`.
+/// and automatically relaunches the upgraded `ArgentWallpaper.exe`.
 const DETACHED_MSI_UPDATER_PS1: &str = r#"$ErrorActionPreference = 'SilentlyContinue'
 $waitPid = 0
 [void][int]::TryParse($env:FRAME_UPDATE_PID, [ref]$waitPid)
@@ -519,7 +519,7 @@ function Write-Log([string]$msg) {
 
 Write-Log "Updater started (waitPid=$waitPid, msi=$msiPath)"
 
-# 1. Wait for frame-rust.exe (waitPid) to exit cleanly (up to 15s) so file locks release.
+# 1. Wait for ArgentWallpaper.exe (waitPid) to exit cleanly (up to 15s) so file locks release.
 if ($waitPid -gt 0) {
   for ($i = 0; $i -lt 150; $i++) {
     $proc = Get-Process -Id $waitPid -ErrorAction SilentlyContinue
@@ -563,7 +563,7 @@ if ($msiPath -and (Test-Path -LiteralPath $msiPath)) {
   Write-Log "MSI path missing or not found: $msiPath"
 }
 
-# 4. Relaunch the upgraded frame-rust.exe automatically.
+# 4. Relaunch the upgraded ArgentWallpaper.exe automatically.
 $targetExe = $null
 if ($defaultExe -and (Test-Path -LiteralPath $defaultExe)) {
   $targetExe = $defaultExe
@@ -597,11 +597,11 @@ fn resolve_powershell_exe() -> PathBuf {
     PathBuf::from("powershell.exe")
 }
 
-/// Spawns a detached, windowless updater helper that waits for `wait_pid` (`frame-rust.exe`)
+/// Spawns a detached, windowless updater helper that waits for `wait_pid` (`ArgentWallpaper.exe`)
 /// and any `frame-tools.exe` workers to exit, runs `msiexec.exe /i <msi> /passive /norestart`,
-/// and automatically relaunches the upgraded `frame-rust.exe`.
+/// and automatically relaunches the upgraded `ArgentWallpaper.exe`.
 ///
-/// Must be called ONLY right before `frame-rust.exe` terminates (after stopping workers,
+/// Must be called ONLY right before `ArgentWallpaper.exe` terminates (after stopping workers,
 /// closing UI/tray, and dropping the single-instance mutex).
 pub fn launch_detached_msi_upgrade(
     msi_path: &Path,
@@ -611,7 +611,7 @@ pub fn launch_detached_msi_upgrade(
     let dir = msi_path
         .parent()
         .map(Path::to_path_buf)
-        .unwrap_or_else(|| std::env::temp_dir().join("frame-rust-updates"));
+        .unwrap_or_else(|| std::env::temp_dir().join("ArgentWallpaper-updates"));
     fs::create_dir_all(&dir)
         .map_err(|e| format!("failed to prepare updater dir `{}`: {e}", dir.display()))?;
     let script_path = dir.join("apply-update.ps1");
@@ -622,12 +622,12 @@ pub fn launch_detached_msi_upgrade(
         .map(PathBuf::from)
         .map(|base| {
             base.join("Programs")
-                .join("frame-rust")
-                .join("frame-rust.exe")
+                .join("ArgentWallpaper")
+                .join("ArgentWallpaper.exe")
         });
     let logs_dir = std::env::var_os("LOCALAPPDATA")
         .map(PathBuf::from)
-        .map(|base| base.join("frame-rust").join("logs"));
+        .map(|base| base.join("ArgentWallpaper").join("logs"));
     if let Some(ref ld) = logs_dir {
         let _ = fs::create_dir_all(ld);
     }
@@ -847,7 +847,7 @@ where
     F: FnMut(u64, u64),
 {
     let ua = encode_wide(concat!(
-        "frame-rust/",
+        "ArgentWallpaper/",
         env!("CARGO_PKG_VERSION"),
         " (Windows NT 10.0; Win64; x64)"
     ));
@@ -1071,18 +1071,18 @@ mod tests {
     fn parses_github_release_payload_and_selects_msi_asset() {
         let sample = r###"{
             "tag_name": "v1.1.0",
-            "html_url": "https://github.com/aliumutidiz/frame-rust/releases/tag/v1.1.0",
+            "html_url": "https://github.com/AgusOwner/Wallpaper/releases/tag/v1.1.0",
             "body": "## Highlights\n- Faster startup\n- New shaders",
             "prerelease": false,
             "draft": false,
             "assets": [
                 {
-                    "name": "frame-rust-v1.1.0-win64-portable.zip",
-                    "browser_download_url": "https://github.com/aliumutidiz/frame-rust/releases/download/v1.1.0/frame-rust-v1.1.0-win64-portable.zip"
+                    "name": "ArgentWallpaper-v1.1.0-win64-portable.zip",
+                    "browser_download_url": "https://github.com/AgusOwner/Wallpaper/releases/download/v1.1.0/ArgentWallpaper-v1.1.0-win64-portable.zip"
                 },
                 {
-                    "name": "frame-rust-v1.1.0-win64-setup.msi",
-                    "browser_download_url": "https://github.com/aliumutidiz/frame-rust/releases/download/v1.1.0/frame-rust-v1.1.0-win64-setup.msi",
+                    "name": "ArgentWallpaper-v1.1.0-win64-setup.msi",
+                    "browser_download_url": "https://github.com/AgusOwner/Wallpaper/releases/download/v1.1.0/ArgentWallpaper-v1.1.0-win64-setup.msi",
                     "size": 6098944
                 }
             ]
@@ -1092,7 +1092,7 @@ mod tests {
         assert_eq!(res.latest_version.as_deref(), Some("v1.1.0"));
         assert_eq!(
             res.msi_name.as_deref(),
-            Some("frame-rust-v1.1.0-win64-setup.msi")
+            Some("ArgentWallpaper-v1.1.0-win64-setup.msi")
         );
         assert_eq!(res.msi_size_bytes, Some(6_098_944));
         assert!(res.msi_url.as_deref().unwrap().ends_with(".msi"));
@@ -1104,8 +1104,7 @@ mod tests {
     #[test]
     fn rejects_untrusted_update_hosts() {
         assert!(
-            parse_trusted_github_https_url("https://github.com/aliumutidiz/frame-rust/a.msi")
-                .is_ok()
+            parse_trusted_github_https_url("https://github.com/AgusOwner/Wallpaper/a.msi").is_ok()
         );
         assert!(
             parse_trusted_github_https_url(
@@ -1131,9 +1130,9 @@ mod tests {
             sha256_hex(b"abc"),
             "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
         );
-        let sums = "748d9bcafa482e4f46d5658ac283d6988638a8173b806f2e6b401a5745cdca19  frame-rust-v2.3.3-win64-setup.msi\n";
+        let sums = "748d9bcafa482e4f46d5658ac283d6988638a8173b806f2e6b401a5745cdca19  ArgentWallpaper-v2.3.3-win64-setup.msi\n";
         assert_eq!(
-            parse_sha256sums_entry(sums, "frame-rust-v2.3.3-win64-setup.msi").as_deref(),
+            parse_sha256sums_entry(sums, "ArgentWallpaper-v2.3.3-win64-setup.msi").as_deref(),
             Some("748d9bcafa482e4f46d5658ac283d6988638a8173b806f2e6b401a5745cdca19")
         );
         assert_eq!(
@@ -1149,26 +1148,26 @@ mod tests {
     fn detects_portable_zip_install_outside_msi_directory() {
         let local = std::ffi::OsStr::new(r"C:\Users\Alice\AppData\Local");
         let pf = std::ffi::OsStr::new(r"C:\Program Files");
-        // WiX v5 per-user MSI install directory (`%LOCALAPPDATA%\Programs\frame-rust\`)
+        // WiX v5 per-user MSI install directory (`%LOCALAPPDATA%\Programs\ArgentWallpaper\`)
         assert!(!is_portable_exe_path(
-            Path::new(r"C:\Users\Alice\AppData\Local\Programs\frame-rust\frame-rust.exe"),
+            Path::new(r"C:\Users\Alice\AppData\Local\Programs\ArgentWallpaper\ArgentWallpaper.exe"),
             Some(local),
             Some(pf),
         ));
         // Legacy per-user and per-machine directories
         assert!(!is_portable_exe_path(
-            Path::new(r"C:\Users\Alice\AppData\Local\frame-rust\frame-rust.exe"),
+            Path::new(r"C:\Users\Alice\AppData\Local\ArgentWallpaper\ArgentWallpaper.exe"),
             Some(local),
             Some(pf),
         ));
         assert!(!is_portable_exe_path(
-            Path::new(r"C:\Program Files\frame-rust\frame-rust.exe"),
+            Path::new(r"C:\Program Files\ArgentWallpaper\ArgentWallpaper.exe"),
             Some(local),
             Some(pf),
         ));
         // Portable ZIP extraction outside managed install paths
         assert!(is_portable_exe_path(
-            Path::new(r"D:\Downloads\frame-rust-portable\frame-rust.exe"),
+            Path::new(r"D:\Downloads\ArgentWallpaper-portable\ArgentWallpaper.exe"),
             Some(local),
             Some(pf),
         ));
@@ -1176,9 +1175,9 @@ mod tests {
 
     #[test]
     fn sha256sums_parser_handles_utf8_bom() {
-        let sums = "\u{feff}3578cf33ae068b255fb0f2cf144d11b53ab5a0e05f441423cadb13bf64403ddd  frame-rust-v2.5.1-win64-setup.msi\r\n";
+        let sums = "\u{feff}3578cf33ae068b255fb0f2cf144d11b53ab5a0e05f441423cadb13bf64403ddd  ArgentWallpaper-v2.5.1-win64-setup.msi\r\n";
         assert_eq!(
-            parse_sha256sums_entry(sums, "frame-rust-v2.5.1-win64-setup.msi").as_deref(),
+            parse_sha256sums_entry(sums, "ArgentWallpaper-v2.5.1-win64-setup.msi").as_deref(),
             Some("3578cf33ae068b255fb0f2cf144d11b53ab5a0e05f441423cadb13bf64403ddd")
         );
     }
@@ -1229,7 +1228,8 @@ mod tests {
     #[cfg(windows)]
     #[test]
     fn spawns_windowless_powershell_with_exact_updater_creation_flags() {
-        let dir = std::env::temp_dir().join(format!("frame-rust-upd-test-{}", std::process::id()));
+        let dir =
+            std::env::temp_dir().join(format!("ArgentWallpaper-upd-test-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
         let script = dir.join("probe.ps1");

@@ -376,7 +376,7 @@ pub fn wait_for_ui_messages(timeout_ms: u32) {
 }
 
 /// Sleeps efficiently until a Win32 UI/tray message arrives, `wake_event` is signaled (e.g.
-/// by a duplicate launch of `frame-rust.exe`), or `timeout_ms` elapses. Returns `true` when
+/// by a duplicate launch of `ArgentWallpaper.exe`), or `timeout_ms` elapses. Returns `true` when
 /// `wake_event` was signaled.
 pub fn wait_for_ui_messages_or_event(
     timeout_ms: u32,

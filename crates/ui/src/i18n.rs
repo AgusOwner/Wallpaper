@@ -59,19 +59,19 @@ mod tests {
             tr_fmt(
                 "zh-CN",
                 "tray.tooltip",
-                "frame-rust — {title}",
+                "ArgentWallpaper — {title}",
                 &[("title", "Aurora")]
             ),
-            "frame-rust — Aurora"
+            "ArgentWallpaper — Aurora"
         );
         assert_eq!(
             tr_fmt(
                 "tr",
                 "tray.tooltipPaused",
-                "frame-rust — {title} (Paused)",
+                "ArgentWallpaper — {title} (Paused)",
                 &[("title", "Aurora")]
             ),
-            "frame-rust — Aurora (Duraklatıldı)"
+            "ArgentWallpaper — Aurora (Duraklatıldı)"
         );
 
         let missing: Vec<&String> = zh_cn_catalog()

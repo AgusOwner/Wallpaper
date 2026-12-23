@@ -17,7 +17,7 @@ impl FixtureDir {
         static NEXT: AtomicU64 = AtomicU64::new(0);
         loop {
             let dir = std::env::temp_dir().join(format!(
-                "frame-rust-cli-{}-{}",
+                "ArgentWallpaper-cli-{}-{}",
                 std::process::id(),
                 NEXT.fetch_add(1, Ordering::Relaxed)
             ));
@@ -177,10 +177,10 @@ fn linux_headless_discovery_and_shader_cache() {
     .unwrap();
     let audit = dir.success(&["shader-audit"]);
     assert!(audit.contains("Passed     : 1"), "{audit}");
-    assert!(root.join("cache/frame-rust/shader-cache").is_dir());
+    assert!(root.join("cache/ArgentWallpaper/shader-cache").is_dir());
 
     let workshop = steam.join("steamapps/workshop/content/431960/123");
-    let local = root.join("data/frame-rust/catalog/local");
+    let local = root.join("data/ArgentWallpaper/catalog/local");
     for (project, title) in [(&workshop, "Steam fixture"), (&local, "Local fixture")] {
         fs::create_dir_all(project).unwrap();
         fs::write(
@@ -197,7 +197,7 @@ fn linux_headless_discovery_and_shader_cache() {
     assert!(
         settings.contains(
             &root
-                .join("config/frame-rust/settings.json")
+                .join("config/ArgentWallpaper/settings.json")
                 .display()
                 .to_string()
         )

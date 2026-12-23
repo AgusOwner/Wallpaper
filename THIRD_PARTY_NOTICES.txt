@@ -1,6 +1,10 @@
 THIRD-PARTY SOFTWARE NOTICES AND INFORMATION
 ==============================================
 
+ArgentWallpaper is a modified version of frame-rust (changed by Argent,
+December 2026). Source code is available on request at
+https://discord.gg/gsMxTZYufp.
+
 frame-rust is licensed under the GNU General Public License, Version 3
 (GPL-3.0-only; see LICENSE).
 

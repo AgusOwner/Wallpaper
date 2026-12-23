@@ -74,7 +74,7 @@ pub struct UiAppConfig {
     pub auto_resume: bool,
     /// Optional time limit in seconds (useful for automated smoke tests).
     pub max_seconds: Option<u64>,
-    /// Override path for `settings.json` (defaults to `%APPDATA%\frame-rust\settings.json`).
+    /// Override path for `settings.json` (defaults to `%APPDATA%\ArgentWallpaper\settings.json`).
     pub config_path: Option<PathBuf>,
 }
 
@@ -137,7 +137,7 @@ fn ui_webview_data_dir() -> PathBuf {
     let base = std::env::var_os("LOCALAPPDATA")
         .map(PathBuf::from)
         .unwrap_or_else(std::env::temp_dir);
-    base.join("frame-rust").join("webview-ui")
+    base.join("ArgentWallpaper").join("webview-ui")
 }
 
 impl Drop for UiSession {
@@ -167,7 +167,11 @@ impl UiSession {
         ipc_inbox: Arc<Mutex<Vec<UiRequest>>>,
         devtools: bool,
     ) -> Result<Self, String> {
-        let window = UiWindow::new(concat!("frame-rust ", env!("CARGO_PKG_VERSION")), 1360, 860)?;
+        let window = UiWindow::new(
+            concat!("ArgentWallpaper ", env!("CARGO_PKG_VERSION")),
+            1360,
+            860,
+        )?;
         let (w, h) = window.client_size();
         let bounds = Rect {
             position: PhysicalPosition::new(0, 0).into(),
@@ -550,7 +554,7 @@ impl UiApp {
         let language = Arc::new(RwLock::new(settings.language.clone()));
         let supervisor = WallpaperSupervisor::new();
         let tray = SystemTrayIcon::new_with_ui_and_icon_and_labels(
-            "frame-rust",
+            "ArgentWallpaper",
             Some(TRAY_LOGO_PNG),
             tray_labels_for_language(&settings.language),
         )
@@ -657,7 +661,7 @@ impl UiApp {
                 had_assignments,
                 resumed_ok,
                 tray_ready = app.tray.is_some(),
-                "frame-rust startup completed"
+                "ArgentWallpaper startup completed"
             );
             if had_assignments && !resumed_ok {
                 app.pending_auto_resume = Some((1, Instant::now() + Duration::from_millis(2000)));
@@ -999,7 +1003,7 @@ impl UiApp {
                     Ok(msi_path) => {
                         tracing::info!(
                             msi = %msi_path.display(),
-                            "update installer verified; shutting down frame-rust for clean upgrade"
+                            "update installer verified; shutting down ArgentWallpaper for clean upgrade"
                         );
                         self.pending_update_msi = Some(msi_path);
                         self.running = false;
@@ -1221,7 +1225,9 @@ impl UiApp {
                 .as_ref()
                 .map(SingleInstanceGuard::activate_event);
             if wait_for_ui_messages_or_event(timeout_ms, wake_handle) {
-                tracing::info!("duplicate frame-rust launch detected; restoring existing window");
+                tracing::info!(
+                    "duplicate ArgentWallpaper launch detected; restoring existing window"
+                );
                 if let Err(err) = self.open_or_focus_window() {
                     tracing::error!("failed to restore UI window on activation: {err}");
                 }
@@ -1240,7 +1246,7 @@ impl UiApp {
 
         // If shutting down for an auto-update, spawn the detached MSI upgrade helper AFTER all
         // workers, UI handles, and mutexes are released so `msiexec` overwrites cleanly and
-        // automatically relaunches the upgraded `frame-rust.exe`.
+        // automatically relaunches the upgraded `ArgentWallpaper.exe`.
         if let Some(msi_path) = self.pending_update_msi.take() {
             let current_exe = std::env::current_exe().ok();
             if let Err(err) =
@@ -1352,14 +1358,14 @@ impl UiApp {
                     tr_fmt(
                         &language,
                         "tray.tooltipPaused",
-                        "frame-rust — {title} (Paused)",
+                        "ArgentWallpaper — {title} (Paused)",
                         &[("title", title.as_str())],
                     )
                 } else {
                     tr_fmt(
                         &language,
                         "tray.tooltip",
-                        "frame-rust — {title}",
+                        "ArgentWallpaper — {title}",
                         &[("title", title.as_str())],
                     )
                 }
@@ -1367,7 +1373,7 @@ impl UiApp {
             None => tr_or(
                 &language,
                 "tray.tooltipDefault",
-                "frame-rust — Live Wallpaper Engine",
+                "ArgentWallpaper — Live Wallpaper Engine",
             )
             .to_string(),
         };
@@ -2490,7 +2496,7 @@ impl UiApp {
                                 kind: "info".into(),
                                 message: self.tr_ui(
                                     "toast.autostartBlockedByTaskManager",
-                                    "frame-rust is disabled in Windows Task Manager → Startup apps — enable it there to start with Windows",
+                                    "ArgentWallpaper is disabled in Windows Task Manager → Startup apps — enable it there to start with Windows",
                                 ),
                             }
                         } else {

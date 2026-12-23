@@ -273,7 +273,7 @@ pub(crate) fn cmd_run_stream(args: &[String]) -> Result<(), String> {
     }
 
     println!(
-        "frame-rust YouTube direct stream active (id=yt-{}, proto={}, live={}, quality={}, audio={}, monitors={}).",
+        "ArgentWallpaper YouTube direct stream active (id=yt-{}, proto={}, live={}, quality={}, audio={}, monitors={}).",
         manifest.video_id,
         resolved.protocol,
         resolved.is_live,
