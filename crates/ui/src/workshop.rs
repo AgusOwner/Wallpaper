@@ -642,7 +642,7 @@ impl WorkshopFolderWatcher {
 
 fn winhttp_https_get(host: &str, path: &str) -> Result<String, String> {
     let ua = encode_wide(concat!(
-        "ArgentWallpaper/",
+        "ARGNT Wallpaper/",
         env!("CARGO_PKG_VERSION"),
         " (Windows NT 10.0; Win64; x64)"
     ));
@@ -729,7 +729,7 @@ fn winhttp_https_get(host: &str, path: &str) -> Result<String, String> {
 
 fn winhttp_https_post_form(host: &str, path: &str, form_body: &str) -> Result<String, String> {
     let ua = encode_wide(concat!(
-        "ArgentWallpaper/",
+        "ARGNT Wallpaper/",
         env!("CARGO_PKG_VERSION"),
         " (Windows NT 10.0; Win64; x64)"
     ));

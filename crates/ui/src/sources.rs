@@ -7,7 +7,7 @@
 //! 4. **MotionBGs** (`motionbgs.com`) — free 4K animated live wallpapers (MP4), scraped from HTML.
 //! 5. **Wallsflow** (`wallsflow.com`) — free live wallpapers (MP4), scraped from HTML.
 //!
-//! Downloads are stored cleanly under `%LOCALAPPDATA%\ArgentWallpaper\downloads\<source>-<id>\` with a
+//! Downloads are stored cleanly under `%LOCALAPPDATA%\ARGNT Wallpaper\downloads\<source>-<id>\` with a
 //! valid `project.json` + `preview.jpg` so they behave identically to installed wallpapers.
 //! Scraped sources are for personal use only: respect each site's terms and do not redistribute.
 
@@ -32,7 +32,7 @@ use windows::Win32::Networking::WinHttp::{
 };
 use windows::core::PCWSTR;
 
-const USER_AGENT: &str = concat!("ArgentWallpaper/", env!("CARGO_PKG_VERSION"), "");
+const USER_AGENT: &str = concat!("ARGNT Wallpaper/", env!("CARGO_PKG_VERSION"), "");
 const MAX_JSON_BYTES: usize = 8 * 1024 * 1024;
 const MAX_WALLPAPER_DOWNLOAD_BYTES: usize = 150 * 1024 * 1024;
 
@@ -139,7 +139,7 @@ pub fn external_downloads_dir() -> PathBuf {
     let base = std::env::var_os("LOCALAPPDATA")
         .map(PathBuf::from)
         .unwrap_or_else(std::env::temp_dir);
-    base.join("ArgentWallpaper").join("downloads")
+    base.join("ARGNT Wallpaper").join("downloads")
 }
 
 /// Fetches one page from the requested external free wallpaper provider.
@@ -172,7 +172,7 @@ pub fn fetch_external_source_page(
     }
 }
 
-/// Downloads an external free wallpaper into `%LOCALAPPDATA%\ArgentWallpaper\downloads\<slug>\`,
+/// Downloads an external free wallpaper into `%LOCALAPPDATA%\ARGNT Wallpaper\downloads\<slug>\`,
 /// generating a valid `project.json` + local `preview.jpg`, and returns the installed folder path.
 pub fn download_external_wallpaper(item: &ExternalWallpaperItem) -> Result<PathBuf, String> {
     download_external_wallpaper_with_progress(item, |_| {})

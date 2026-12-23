@@ -3,7 +3,7 @@
      xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui"
      xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
   <Package
-    Name="ArgentWallpaper"
+    Name="ARGNT Wallpaper"
     Manufacturer="Argent"
     Version="$(var.Version)"
     UpgradeCode="A1C692E3-E687-5BA8-BBBB-395D1F0EF41C"
@@ -16,10 +16,10 @@
     <!-- Suppress Windows Restart Manager's redundant "Files in Use" OK dialogs; CloseApplication handles clean shutdown silently -->
     <Property Id="MSIRESTARTMANAGERCONTROL" Value="Disable" />
 
-    <!-- Cleanly close running ArgentWallpaper UI and wallpaper workers without nagging prompts -->
+    <!-- Cleanly close running ARGNT Wallpaper UI and wallpaper workers without nagging prompts -->
     <util:CloseApplication
       Id="CloseFrameRust"
-      Target="ArgentWallpaper.exe"
+      Target="ARGNT Wallpaper.exe"
       CloseMessage="yes"
       EndSessionMessage="yes"
       TerminateProcess="1"
@@ -43,21 +43,21 @@
 
     <StandardDirectory Id="LocalAppDataFolder">
       <Directory Id="ProgramsDir" Name="Programs">
-        <Directory Id="INSTALLFOLDER" Name="ArgentWallpaper">
+        <Directory Id="INSTALLFOLDER" Name="ARGNT Wallpaper">
           <Directory Id="BINFOLDER" Name="bin" />
         </Directory>
       </Directory>
     </StandardDirectory>
 
     <StandardDirectory Id="ProgramMenuFolder">
-      <Directory Id="ApplicationProgramsFolder" Name="ArgentWallpaper" />
+      <Directory Id="ApplicationProgramsFolder" Name="ARGNT Wallpaper" />
     </StandardDirectory>
 
     <StandardDirectory Id="DesktopFolder" />
 
     <ComponentGroup Id="ProductFiles" Directory="INSTALLFOLDER">
       <Component Id="MainExecutable" Guid="CA06F338-E29D-5003-A362-207F69C95EB6">
-        <File Id="FrameRustExe" Source="$(var.StageDir)\ArgentWallpaper.exe" KeyPath="yes" />
+        <File Id="FrameRustExe" Source="$(var.StageDir)\ARGNT Wallpaper.exe" KeyPath="yes" />
       </Component>
       <Component Id="LicenseFiles" Guid="74EDBED5-67A1-5EB2-9241-D55D7EE4D849">
         <File Id="LicenseGpl3" Source="$(var.StageDir)\LICENSE" KeyPath="yes" />
@@ -78,28 +78,28 @@
       <Component Id="StartMenuShortcut" Directory="ApplicationProgramsFolder" Guid="5EECDA3E-8475-57CB-875C-032DDEF846C3">
         <Shortcut
           Id="StartMenuAppShortcut"
-          Name="ArgentWallpaper"
+          Name="ARGNT Wallpaper"
           Description="High-efficiency Windows live wallpaper engine"
-          Target="[INSTALLFOLDER]ArgentWallpaper.exe"
+          Target="[INSTALLFOLDER]ARGNT Wallpaper.exe"
           WorkingDirectory="INSTALLFOLDER"
           Icon="AppIcon.ico" />
         <RemoveFolder Id="CleanStartMenuFolder" Directory="ApplicationProgramsFolder" On="uninstall" />
-        <RegistryValue Root="HKCU" Key="Software\ArgentWallpaper" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+        <RegistryValue Root="HKCU" Key="Software\ARGNT Wallpaper" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
       </Component>
 
       <Component Id="DesktopShortcut" Directory="DesktopFolder" Guid="D8B4D4B1-FBFB-5AD3-941F-6B3D86D13744">
         <Shortcut
           Id="DesktopAppShortcut"
-          Name="ArgentWallpaper"
+          Name="ARGNT Wallpaper"
           Description="High-efficiency Windows live wallpaper engine"
-          Target="[INSTALLFOLDER]ArgentWallpaper.exe"
+          Target="[INSTALLFOLDER]ARGNT Wallpaper.exe"
           WorkingDirectory="INSTALLFOLDER"
           Icon="AppIcon.ico" />
-        <RegistryValue Root="HKCU" Key="Software\ArgentWallpaper" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
+        <RegistryValue Root="HKCU" Key="Software\ARGNT Wallpaper" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
       </Component>
     </ComponentGroup>
 
-    <Feature Id="MainFeature" Title="ArgentWallpaper" Level="1">
+    <Feature Id="MainFeature" Title="ARGNT Wallpaper" Level="1">
       <ComponentGroupRef Id="ProductFiles" />
       <ComponentGroupRef Id="WorkerFiles" />
       <ComponentGroupRef Id="Shortcuts" />
@@ -109,9 +109,9 @@
     <ui:WixUI Id="WixUI_Minimal" />
     <WixVariable Id="WixUILicenseRtf" Value="installer\license.rtf" />
 
-    <!-- Optional "Launch ArgentWallpaper" checkbox on the Finish dialog -->
+    <!-- Optional "Launch ARGNT Wallpaper" checkbox on the Finish dialog -->
     <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
-    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch ArgentWallpaper" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch ARGNT Wallpaper" />
     <Property Id="WixShellExecTarget" Value="[#FrameRustExe]" />
     <CustomAction
       Id="LaunchApplication"

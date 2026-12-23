@@ -380,7 +380,7 @@ fn shader_cache_dir() -> Option<&'static PathBuf> {
             .unwrap_or_else(std::env::temp_dir);
         #[cfg(target_os = "linux")]
         let base = frame_scene::linux_paths::cache_home()?;
-        Some(base.join("ArgentWallpaper").join("shader-cache"))
+        Some(base.join("ARGNT Wallpaper").join("shader-cache"))
     })
     .as_ref()
 }

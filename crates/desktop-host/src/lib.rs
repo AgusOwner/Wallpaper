@@ -167,7 +167,7 @@ pub enum SurfaceCompositionHint {
 /// User action triggered from the Windows system tray icon menu.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TrayCommand {
-    /// User clicked "Open ArgentWallpaper" or double-clicked the tray icon in UI mode.
+    /// User clicked "Open ARGNT Wallpaper" or double-clicked the tray icon in UI mode.
     OpenUi,
     /// User clicked "Next Wallpaper" in UI mode.
     NextWallpaper,
@@ -177,7 +177,7 @@ pub enum TrayCommand {
     ToggleMute,
     /// User clicked "Reload Wallpaper".
     Reload,
-    /// User clicked "Exit ArgentWallpaper".
+    /// User clicked "Exit ARGNT Wallpaper".
     Exit,
 }
 

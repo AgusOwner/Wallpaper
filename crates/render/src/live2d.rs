@@ -1,6 +1,6 @@
 //! Native Live2D Cubism 3/4/5 renderer powered by `mocari` (MIT) and `wgpu` 31.
 //!
-//! Renders `.model3.json` / `.moc3` models directly on `ArgentWallpaper`'s `wgpu` 31
+//! Renders `.model3.json` / `.moc3` models directly on `ARGNT Wallpaper`'s `wgpu` 31
 //! device with full support for:
 //! - Cubism art-mesh deformation, draw order sorting, and multiply/screen tints
 //! - Premultiplied-alpha `Normal`, `Additive`, and `Multiplicative` blend modes
@@ -515,15 +515,15 @@ impl Live2DRenderer {
         let queue = gpu.queue();
 
         let bg_shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
-            label: Some("ArgentWallpaper live2d bg shader"),
+            label: Some("ARGNT Wallpaper live2d bg shader"),
             source: wgpu::ShaderSource::Wgsl(LIVE2D_BG_WGSL.into()),
         });
         let draw_shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
-            label: Some("ArgentWallpaper live2d draw shader"),
+            label: Some("ARGNT Wallpaper live2d draw shader"),
             source: wgpu::ShaderSource::Wgsl(LIVE2D_DRAW_WGSL.into()),
         });
         let mask_shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
-            label: Some("ArgentWallpaper live2d mask shader"),
+            label: Some("ARGNT Wallpaper live2d mask shader"),
             source: wgpu::ShaderSource::Wgsl(LIVE2D_MASK_WGSL.into()),
         });
 

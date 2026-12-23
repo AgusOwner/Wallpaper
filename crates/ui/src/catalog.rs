@@ -1,4 +1,4 @@
-//! Built-in 100% open-source (MIT) Free Live Wallpaper Catalog for `ArgentWallpaper`.
+//! Built-in 100% open-source (MIT) Free Live Wallpaper Catalog for `ARGNT Wallpaper`.
 //!
 //! Enables every user — including users without a Steam Wallpaper Engine license — to browse,
 //! install with one click, customize via `project.json` properties, and apply GPU-efficient
@@ -30,18 +30,18 @@ pub struct CatalogItem {
     pub audio_reactive: bool,
     /// Inline SVG data URI preview card.
     pub preview_data_uri: String,
-    /// True if already installed into `%LOCALAPPDATA%\ArgentWallpaper\catalog\<id>`.
+    /// True if already installed into `%LOCALAPPDATA%\ARGNT Wallpaper\catalog\<id>`.
     pub installed: bool,
 }
 
 /// Returns the local directory where 1-click Free Catalog wallpapers are installed
-/// (`%LOCALAPPDATA%\ArgentWallpaper\catalog`).
+/// (`%LOCALAPPDATA%\ARGNT Wallpaper\catalog`).
 #[must_use]
 pub fn catalog_install_root() -> PathBuf {
     let base = std::env::var_os("LOCALAPPDATA")
         .map(PathBuf::from)
         .unwrap_or_else(std::env::temp_dir);
-    base.join("ArgentWallpaper").join("catalog")
+    base.join("ARGNT Wallpaper").join("catalog")
 }
 
 /// Lists all built-in Free Open Catalog wallpapers, marking any already installed locally.
@@ -55,7 +55,7 @@ pub fn list_free_catalog(installed_ids: &BTreeSet<String>) -> Vec<CatalogItem> {
             CatalogItem {
                 id: spec.id.to_string(),
                 title: spec.title.to_string(),
-                author: "ArgentWallpaper Open Catalog (MIT)".to_string(),
+                author: "ARGNT Wallpaper Open Catalog (MIT)".to_string(),
                 description: spec.description.to_string(),
                 wallpaper_type: "Web".to_string(),
                 tags: spec.tags.iter().map(|t| (*t).to_string()).collect(),
@@ -67,7 +67,7 @@ pub fn list_free_catalog(installed_ids: &BTreeSet<String>) -> Vec<CatalogItem> {
         .collect()
 }
 
-/// Installs a Free Open Catalog wallpaper by `id` into `%LOCALAPPDATA%\ArgentWallpaper\catalog\<id>`
+/// Installs a Free Open Catalog wallpaper by `id` into `%LOCALAPPDATA%\ARGNT Wallpaper\catalog\<id>`
 /// and returns the installed folder path (containing `project.json`, `index.html`, `preview.svg`).
 pub fn install_catalog_wallpaper(id: &str) -> Result<(PathBuf, String), String> {
     let spec = BUILTIN_SPECS
@@ -493,7 +493,7 @@ requestAnimationFrame(draw);
         description: "Ultra-low-CPU ambient desktop clock with crisp typography, live date, and subtle breathing accent glow.",
         tags: &["Relaxing", "Abstract", "Technology"],
         audio_reactive: false,
-        preview_svg: r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><radialGradient id="g" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#1e293b"/><stop offset="1" stop-color="#090d14"/></radialGradient></defs><rect width="640" height="360" fill="url(#g)"/><text x="320" y="195" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI,sans-serif" font-size="78" font-weight="300" letter-spacing="6">14:30</text><text x="320" y="232" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI,sans-serif" font-size="16" letter-spacing="4">ARGENTWALLPAPER LIVE</text></svg>"##,
+        preview_svg: r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><radialGradient id="g" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#1e293b"/><stop offset="1" stop-color="#090d14"/></radialGradient></defs><rect width="640" height="360" fill="url(#g)"/><text x="320" y="195" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI,sans-serif" font-size="78" font-weight="300" letter-spacing="6">14:30</text><text x="320" y="232" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI,sans-serif" font-size="16" letter-spacing="4">ARGNT WALLPAPER LIVE</text></svg>"##,
         project_json: r##"{
   "title": "Minimalist Glass Clock",
   "type": "web",

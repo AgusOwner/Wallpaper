@@ -111,7 +111,7 @@ fn web_wallpaper_data_dir() -> PathBuf {
     let base = std::env::var_os("LOCALAPPDATA")
         .map(PathBuf::from)
         .unwrap_or_else(std::env::temp_dir);
-    base.join("ArgentWallpaper").join("webview-wallpaper")
+    base.join("ARGNT Wallpaper").join("webview-wallpaper")
 }
 
 /// Compact, memory-hardened WebView2 browser arguments for web wallpapers.

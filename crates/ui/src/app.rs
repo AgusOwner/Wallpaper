@@ -74,7 +74,7 @@ pub struct UiAppConfig {
     pub auto_resume: bool,
     /// Optional time limit in seconds (useful for automated smoke tests).
     pub max_seconds: Option<u64>,
-    /// Override path for `settings.json` (defaults to `%APPDATA%\ArgentWallpaper\settings.json`).
+    /// Override path for `settings.json` (defaults to `%APPDATA%\ARGNT Wallpaper\settings.json`).
     pub config_path: Option<PathBuf>,
 }
 
@@ -137,7 +137,7 @@ fn ui_webview_data_dir() -> PathBuf {
     let base = std::env::var_os("LOCALAPPDATA")
         .map(PathBuf::from)
         .unwrap_or_else(std::env::temp_dir);
-    base.join("ArgentWallpaper").join("webview-ui")
+    base.join("ARGNT Wallpaper").join("webview-ui")
 }
 
 impl Drop for UiSession {
@@ -168,7 +168,7 @@ impl UiSession {
         devtools: bool,
     ) -> Result<Self, String> {
         let window = UiWindow::new(
-            concat!("ArgentWallpaper ", env!("CARGO_PKG_VERSION")),
+            concat!("ARGNT Wallpaper ", env!("CARGO_PKG_VERSION")),
             1360,
             860,
         )?;
@@ -554,7 +554,7 @@ impl UiApp {
         let language = Arc::new(RwLock::new(settings.language.clone()));
         let supervisor = WallpaperSupervisor::new();
         let tray = SystemTrayIcon::new_with_ui_and_icon_and_labels(
-            "ArgentWallpaper",
+            "ARGNT Wallpaper",
             Some(TRAY_LOGO_PNG),
             tray_labels_for_language(&settings.language),
         )
@@ -661,7 +661,7 @@ impl UiApp {
                 had_assignments,
                 resumed_ok,
                 tray_ready = app.tray.is_some(),
-                "ArgentWallpaper startup completed"
+                "ARGNT Wallpaper startup completed"
             );
             if had_assignments && !resumed_ok {
                 app.pending_auto_resume = Some((1, Instant::now() + Duration::from_millis(2000)));
@@ -1003,7 +1003,7 @@ impl UiApp {
                     Ok(msi_path) => {
                         tracing::info!(
                             msi = %msi_path.display(),
-                            "update installer verified; shutting down ArgentWallpaper for clean upgrade"
+                            "update installer verified; shutting down ARGNT Wallpaper for clean upgrade"
                         );
                         self.pending_update_msi = Some(msi_path);
                         self.running = false;
@@ -1226,7 +1226,7 @@ impl UiApp {
                 .map(SingleInstanceGuard::activate_event);
             if wait_for_ui_messages_or_event(timeout_ms, wake_handle) {
                 tracing::info!(
-                    "duplicate ArgentWallpaper launch detected; restoring existing window"
+                    "duplicate ARGNT Wallpaper launch detected; restoring existing window"
                 );
                 if let Err(err) = self.open_or_focus_window() {
                     tracing::error!("failed to restore UI window on activation: {err}");
@@ -1246,7 +1246,7 @@ impl UiApp {
 
         // If shutting down for an auto-update, spawn the detached MSI upgrade helper AFTER all
         // workers, UI handles, and mutexes are released so `msiexec` overwrites cleanly and
-        // automatically relaunches the upgraded `ArgentWallpaper.exe`.
+        // automatically relaunches the upgraded `ARGNT Wallpaper.exe`.
         if let Some(msi_path) = self.pending_update_msi.take() {
             let current_exe = std::env::current_exe().ok();
             if let Err(err) =
@@ -1358,14 +1358,14 @@ impl UiApp {
                     tr_fmt(
                         &language,
                         "tray.tooltipPaused",
-                        "ArgentWallpaper — {title} (Paused)",
+                        "ARGNT Wallpaper — {title} (Paused)",
                         &[("title", title.as_str())],
                     )
                 } else {
                     tr_fmt(
                         &language,
                         "tray.tooltip",
-                        "ArgentWallpaper — {title}",
+                        "ARGNT Wallpaper — {title}",
                         &[("title", title.as_str())],
                     )
                 }
@@ -1373,7 +1373,7 @@ impl UiApp {
             None => tr_or(
                 &language,
                 "tray.tooltipDefault",
-                "ArgentWallpaper — Live Wallpaper Engine",
+                "ARGNT Wallpaper — Live Wallpaper Engine",
             )
             .to_string(),
         };
@@ -2496,7 +2496,7 @@ impl UiApp {
                                 kind: "info".into(),
                                 message: self.tr_ui(
                                     "toast.autostartBlockedByTaskManager",
-                                    "ArgentWallpaper is disabled in Windows Task Manager → Startup apps — enable it there to start with Windows",
+                                    "ARGNT Wallpaper is disabled in Windows Task Manager → Startup apps — enable it there to start with Windows",
                                 ),
                             }
                         } else {
