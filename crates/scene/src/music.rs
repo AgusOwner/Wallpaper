@@ -25,7 +25,7 @@ const MUSIC_MANIFEST_JSON: &str = r#"{
 "#;
 
 /// Returns the managed folder storing the virtual Now Playing / Music wallpaper project
-/// (`%LOCALAPPDATA%\frame-rust\music` on Windows, XDG data home on Linux).
+/// (`%LOCALAPPDATA%\ARGNT Wallpaper\music` on Windows, XDG data home on Linux).
 #[must_use]
 pub fn music_wallpaper_dir() -> PathBuf {
     #[cfg(not(target_os = "linux"))]
@@ -34,7 +34,7 @@ pub fn music_wallpaper_dir() -> PathBuf {
         .unwrap_or_else(std::env::temp_dir);
     #[cfg(target_os = "linux")]
     let base = crate::linux_paths::data_home().unwrap_or_else(std::env::temp_dir);
-    base.join("frame-rust").join("music")
+    base.join("ARGNT Wallpaper").join("music")
 }
 
 /// Ensures the managed Now Playing / Music wallpaper directory contains valid `project.json`

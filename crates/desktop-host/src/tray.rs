@@ -1,6 +1,6 @@
 //! Native Windows system tray icon (`Shell_NotifyIconW`) with RAII cleanup,
 //! left-click and right-click activation, and a matte-dark custom owner-drawn
-//! Win32 popup menu (`Open frame-rust`, `Pause/Resume`, `Mute/Unmute`, `Reload`, `Exit`).
+//! Win32 popup menu (`Open ARGNT Wallpaper`, `Pause/Resume`, `Mute/Unmute`, `Reload`, `Exit`).
 
 use std::cell::RefCell;
 use std::collections::VecDeque;
@@ -83,7 +83,7 @@ pub struct TrayLabels {
 impl Default for TrayLabels {
     fn default() -> Self {
         Self {
-            open_ui: "Open frame-rust".to_string(),
+            open_ui: "Open ARGNT Wallpaper".to_string(),
             pause: "Pause".to_string(),
             resume: "Resume".to_string(),
             mute: "Mute".to_string(),
@@ -253,7 +253,7 @@ impl SystemTrayIcon {
         Self::new_internal(tooltip, false, None, TrayLabels::default())
     }
 
-    /// Creates a tray icon configured for the desktop GUI app (`Open frame-rust` menu item and
+    /// Creates a tray icon configured for the desktop GUI app (`Open ARGNT Wallpaper` menu item and
     /// left double-click reopening the UI window).
     pub fn new_with_ui(tooltip: &str) -> Result<Self> {
         Self::new_internal(tooltip, true, None, TrayLabels::default())
@@ -849,8 +849,8 @@ mod tests {
     fn tray_icon_registers_updates_polls_and_removes_cleanly() {
         // On interactive Windows desktops `Shell_NotifyIconW` succeeds; tolerate headless sessions
         // where explorer taskbar is absent while still exercising the full lifecycle when present.
-        if let Ok(mut tray) = SystemTrayIcon::new("frame-rust test") {
-            tray.update_status(true, false, "frame-rust paused");
+        if let Ok(mut tray) = SystemTrayIcon::new("ARGNT Wallpaper test") {
+            tray.update_status(true, false, "ARGNT Wallpaper paused");
             assert!(tray.poll_commands().is_empty());
         }
     }
@@ -873,7 +873,7 @@ mod tests {
     #[test]
     fn tray_labels_default_to_english_and_accept_localized_overrides() {
         let defaults = TrayLabels::default();
-        assert_eq!(defaults.open_ui, "Open frame-rust");
+        assert_eq!(defaults.open_ui, "Open ARGNT Wallpaper");
         assert_eq!(defaults.pause, "Pause");
         assert_eq!(defaults.resume, "Resume");
         assert_eq!(defaults.mute, "Mute");
@@ -883,7 +883,7 @@ mod tests {
         assert_eq!(defaults.exit, "Exit");
 
         let localized = TrayLabels {
-            open_ui: "打开 frame-rust".to_string(),
+            open_ui: "打开 ARGNT Wallpaper".to_string(),
             pause: "暂停".to_string(),
             resume: "继续".to_string(),
             mute: "静音".to_string(),
@@ -893,7 +893,7 @@ mod tests {
             exit: "退出".to_string(),
         };
         let items = build_menu_items(true, false, false, &localized);
-        assert_eq!(items[0].label, encode_wide("打开 frame-rust"));
+        assert_eq!(items[0].label, encode_wide("打开 ARGNT Wallpaper"));
         assert_eq!(items[2].label, encode_wide("暂停"));
         assert_eq!(items[3].label, encode_wide("静音"));
         assert_eq!(items[4].label, encode_wide("下一张壁纸"));

@@ -101,7 +101,7 @@ impl WallpaperWindow {
             base_style |= WS_VISIBLE;
         }
 
-        let title_wide = to_wide_null(&format!("frame-rust ({})", monitor.device_name));
+        let title_wide = to_wide_null(&format!("ARGNT Wallpaper ({})", monitor.device_name));
         // SAFETY: `class_guard.as_pcwstr()` and `title_wide` are valid NUL-terminated UTF-16.
         let raw_hwnd = unsafe {
             CreateWindowExW(

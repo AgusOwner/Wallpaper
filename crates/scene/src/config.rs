@@ -1,4 +1,4 @@
-//! Persistent user configuration (`%APPDATA%\frame-rust\settings.json`) with atomic writes.
+//! Persistent user configuration (`%APPDATA%\ARGNT Wallpaper\settings.json`) with atomic writes.
 //!
 //! Stores global engine preferences (FPS, audio volume/mute, pause policy, GPU preference,
 //! extra library folders) alongside per-monitor wallpaper assignments and per-wallpaper
@@ -322,7 +322,7 @@ impl MusicWallpaperConfig {
     }
 }
 
-/// Top-level persistent `frame-rust` configuration.
+/// Top-level persistent `ARGNT Wallpaper` configuration.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(default)]
 pub struct AppSettings {
@@ -388,7 +388,7 @@ pub struct AppSettings {
     /// (via `Windows.System.UserProfile.LockScreen`, restoring the original when disabled; default `false`).
     #[serde(default)]
     pub sync_windows_lockscreen: bool,
-    /// Automatically check GitHub Releases for newer `frame-rust` versions on startup (default `true`).
+    /// Automatically check GitHub Releases for newer `ARGNT Wallpaper` versions on startup (default `true`).
     pub check_for_updates: bool,
     /// Whether the user has completed or skipped the first-run setup wizard.
     pub onboarding_completed: bool,
@@ -504,18 +504,18 @@ impl AppSettings {
             && !appdata.trim().is_empty()
         {
             return PathBuf::from(appdata)
-                .join("frame-rust")
+                .join("ARGNT Wallpaper")
                 .join("settings.json");
         }
-        PathBuf::from("frame-rust-settings.json")
+        PathBuf::from("ARGNT-Wallpaper-settings.json")
     }
 
     #[cfg(target_os = "linux")]
     #[must_use]
     pub fn default_path() -> PathBuf {
         crate::linux_paths::config_home()
-            .map(|p| p.join("frame-rust/settings.json"))
-            .unwrap_or_else(|| PathBuf::from("frame-rust-settings.json"))
+            .map(|p| p.join("ARGNT Wallpaper/settings.json"))
+            .unwrap_or_else(|| PathBuf::from("ARGNT-Wallpaper-settings.json"))
     }
 
     /// Loads settings from `path`, returning [`Self::default`] if the file does not exist yet.

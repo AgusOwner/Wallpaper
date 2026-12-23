@@ -56,7 +56,7 @@ pub struct SupervisorStatus {
     pub music_active: bool,
     /// Live network & playback telemetry from the active stream worker (if streaming).
     pub stream_telemetry: Option<StreamTelemetry>,
-    /// Total stream bytes downloaded across the entire `frame-rust` app session.
+    /// Total stream bytes downloaded across the entire `ARGNT Wallpaper` app session.
     pub session_network_bytes: u64,
     /// Whether playback is manually paused.
     pub paused: bool,
@@ -281,7 +281,7 @@ impl WallpaperSupervisor {
         // Always attach a ready-event so we know the exact moment frame 1 is presented (#86).
         let seq = self.next_event_seq;
         self.next_event_seq = self.next_event_seq.wrapping_add(1);
-        let event_name = format!("Local\\frame-rust-ready-{}-{seq}", std::process::id());
+        let event_name = format!("Local\\ARGNT-Wallpaper-ready-{}-{seq}", std::process::id());
         let ready_event = OwnedNamedEvent::create(&event_name);
         let event_arg = ready_event.as_ref().map(|_| event_name.as_str());
 
@@ -1112,7 +1112,7 @@ mod tests {
         let mut sup = WallpaperSupervisor::new();
         for key in keys {
             let name = format!(
-                "Local\\frame-rust-test-{}-{key}-{:p}",
+                "Local\\ARGNT-Wallpaper-test-{}-{key}-{:p}",
                 std::process::id(),
                 &sup
             );

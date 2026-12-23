@@ -1,6 +1,6 @@
 //! Phase 5 CLI subcommands:
 //! - `list-library`: discover Steam Workshop (`431960`), WE default presets, and custom wallpapers.
-//! - `show-config`: inspect persistent `%APPDATA%\frame-rust\settings.json`.
+//! - `show-config`: inspect persistent `%APPDATA%\ARGNT Wallpaper\settings.json`.
 //! - `run-app`: launch and embed an Application (`type: "application"`) wallpaper behind icons.
 //! - `run-wallpaper`: unified launcher that resolves a Workshop ID, title, folder, file, or
 //!   saved config assignment, dispatches Scene/Video/Web/Application automatically, and attaches
@@ -58,7 +58,7 @@ pub(crate) fn cmd_list_library(args: &[String]) -> Result<(), String> {
         *counts.entry(e.type_label()).or_insert(0) += 1;
     }
 
-    println!("=== frame-rust Wallpaper Library ===");
+    println!("=== ARGNT Wallpaper Wallpaper Library ===");
     println!("Scanned roots ({}):", scan.scanned_roots.len());
     for root in &scan.scanned_roots {
         println!("  - {}", root.display());
@@ -170,12 +170,12 @@ pub(crate) fn cmd_run_app(args: &[String]) -> Result<(), String> {
         EmbeddedAppWallpaper::launch_into(first_win, &app_cfg).map_err(|e| e.to_string())?;
 
     let mut tray = if !no_tray {
-        SystemTrayIcon::new(&format!("frame-rust — {title}")).ok()
+        SystemTrayIcon::new(&format!("ARGNT Wallpaper — {title}")).ok()
     } else {
         None
     };
 
-    println!("=== frame-rust Phase 5 Application Wallpaper Runner ===");
+    println!("=== ARGNT Wallpaper Phase 5 Application Wallpaper Runner ===");
     println!("Title        : {title}");
     println!("Executable   : {}", exe_path.display());
     println!(
@@ -219,7 +219,7 @@ pub(crate) fn cmd_run_app(args: &[String]) -> Result<(), String> {
                             manual_paused,
                             false,
                             &format!(
-                                "frame-rust — {title}{}",
+                                "ARGNT Wallpaper — {title}{}",
                                 if manual_paused { " (Paused)" } else { "" }
                             ),
                         );

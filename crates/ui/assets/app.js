@@ -978,13 +978,13 @@
   function updateStageText(prog) {
     switch (prog && prog.stage) {
       case "connecting":
-        return t("update.stage.connecting", "Connecting to GitHub Releases…");
+        return t("update.stage.connecting", "Connecting…");
       case "downloading":
         return t("update.stage.downloading", "Downloading Windows installer…");
       case "verifying":
         return t("update.stage.verifying", "Verifying Windows Installer package…");
       case "launching":
-        return t("update.stage.launching", "Closing frame-rust to install update…");
+        return t("update.stage.launching", "Closing ARGNT Wallpaper to install update…");
       default:
         return (prog && prog.message) || t("update.downloading", "Downloading…");
     }
@@ -1128,7 +1128,7 @@
     if (state.weInstalled) {
       text.innerHTML = t(
         "discover.guide.weDetected",
-        "<strong>Wallpaper Engine detected on Steam.</strong> Click <strong>Subscribe in Steam</strong> on any item below and Steam will download it — frame-rust watches your Workshop folder and adds it to <strong>Installed</strong> automatically. You can also browse our 100% free built-in sources without Steam:"
+        "<strong>Wallpaper Engine detected on Steam.</strong> Click <strong>Subscribe in Steam</strong> on any item below and Steam will download it — ARGNT Wallpaper watches your Workshop folder and adds it to <strong>Installed</strong> automatically. You can also browse our 100% free built-in sources without Steam:"
       );
     } else {
       text.innerHTML = t(
@@ -2131,7 +2131,7 @@
       hint.textContent = t("workshop.hintNeedWe", "Requires Wallpaper Engine on Steam to subscribe. Use the other tabs for free downloads.");
     } else {
       subBtn.textContent = t("workshop.subscribe", "Subscribe in Steam");
-      hint.textContent = t("workshop.hintSubscribe", "Opens in your Steam client (or use Browser). Once subscribed, frame-rust detects the Steam download and adds it to Installed automatically.");
+      hint.textContent = t("workshop.hintSubscribe", "Opens in your Steam client (or use Browser). Once subscribed, ARGNT Wallpaper detects the Steam download and adds it to Installed automatically.");
     }
   }
 
@@ -2927,16 +2927,16 @@
           latest: state.updateInfo.latestVersion,
         });
       } else {
-        updDesc.textContent = t("settings.update.upToDate", "frame-rust v{version} · Up to date", {
+        updDesc.textContent = t("settings.update.upToDate", "ARGNT Wallpaper v{version} · Up to date", {
           version: state.appVersion,
         });
       }
     } else if (state.updateInfo && state.updateInfo.error) {
-      updDesc.textContent = t("settings.update.checkFailed", "frame-rust v{version} · Check failed (offline or rate-limited)", {
+      updDesc.textContent = t("settings.update.checkFailed", "ARGNT Wallpaper v{version} · Check failed (offline or rate-limited)", {
         version: state.appVersion,
       });
     } else {
-      updDesc.textContent = `frame-rust v${state.appVersion}`;
+      updDesc.textContent = `ARGNT Wallpaper v${state.appVersion}`;
     }
     const hiddenCard = document.getElementById("hidden-wallpapers-card");
     const hiddenDesc = document.getElementById("hidden-wallpapers-desc");
@@ -3681,7 +3681,7 @@
         percent: 0,
         downloadedBytes: 0,
         totalBytes: state.updateInfo.msiSizeBytes || 0,
-        message: t("update.stage.connecting", "Connecting to GitHub Releases…"),
+        message: t("update.stage.connecting", "Connecting…"),
       };
       renderUpdateBanner();
       post({

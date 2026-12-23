@@ -278,12 +278,12 @@ pub(crate) fn cmd_run_music(args: &[String]) -> Result<(), String> {
     let mut timeline_rev = 0u64;
 
     let mut tray = if !no_tray {
-        SystemTrayIcon::new("frame-rust — Now Playing").ok()
+        SystemTrayIcon::new("ARGNT Wallpaper — Now Playing").ok()
     } else {
         None
     };
 
-    println!("=== frame-rust Native Music Wallpaper Runner ===");
+    println!("=== ARGNT Wallpaper Native Music Wallpaper Runner ===");
     println!("Source       : {}", source_filter.label());
     println!(
         "Options      : visualizer={} ({:?}), backdrop={:?}, art={}, info={}, progress={}, controls={}",
@@ -359,9 +359,9 @@ pub(crate) fn cmd_run_music(args: &[String]) -> Result<(), String> {
                                 manual_paused,
                                 false,
                                 if manual_paused {
-                                    "frame-rust — Now Playing (Paused)"
+                                    "ARGNT Wallpaper — Now Playing (Paused)"
                                 } else {
-                                    "frame-rust — Now Playing"
+                                    "ARGNT Wallpaper — Now Playing"
                                 },
                             );
                         }

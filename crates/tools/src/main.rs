@@ -615,7 +615,7 @@ fn cmd_run_color(args: &[String]) -> Result<(), String> {
     let mut bundle = RenderBundle::build(&host, gpu_cfg)?;
 
     println!(
-        "frame-rust Phase 1 animated wallpaper running ({} monitor(s), mode={:?}, adapter={} [{:?}], target={} FPS, initial_pause={:?}). Press Ctrl-C to stop.",
+        "ARGNT Wallpaper Phase 1 animated wallpaper running ({} monitor(s), mode={:?}, adapter={} [{:?}], target={} FPS, initial_pause={:?}). Press Ctrl-C to stop.",
         host.windows().len(),
         host.embed_target().mode,
         bundle.gpu.summary().name,
@@ -1015,7 +1015,7 @@ fn cmd_run_video(args: &[String]) -> Result<(), String> {
     #[cfg(target_os = "linux")]
     let backend_label = linux_video_backend_label(backend);
     println!(
-        "frame-rust Phase 2 video wallpaper running ({} monitor(s), title={:?}, media=`{}`, libmpv {}.{} from `{}`, backend={}, scale={:?}). Press Ctrl-C to stop.",
+        "ARGNT Wallpaper Phase 2 video wallpaper running ({} monitor(s), title={:?}, media=`{}`, libmpv {}.{} from `{}`, backend={}, scale={:?}). Press Ctrl-C to stop.",
         players.len(),
         project_title.as_deref().unwrap_or("<direct file>"),
         media_path.display(),
@@ -1221,7 +1221,7 @@ fn run_media_with_builtin_webview(
     }
 
     println!(
-        "frame-rust built-in zero-DLL media wallpaper running ({} monitor(s), title={:?}, media=`{}`, fit={}, mode={:?}). Press Ctrl-C to stop.",
+        "ARGNT Wallpaper built-in zero-DLL media wallpaper running ({} monitor(s), title={:?}, media=`{}`, fit={}, mode={:?}). Press Ctrl-C to stop.",
         views.len(),
         project_title.unwrap_or("<direct file>"),
         media_path.display(),
@@ -1522,7 +1522,7 @@ fn print_help() {
            list-library [options]      Discover Steam Workshop, WE default presets & custom wallpapers\n    \
              --extra-dir <path>        Scan an additional local wallpaper folder\n    \
              --type <kind>             Filter by scene|video|web|application\n  \
-           show-config [--config <p>]  Print persistent %APPDATA%\\frame-rust\\settings.json\n  \
+           show-config [--config <p>]  Print persistent %APPDATA%\\ARGNT Wallpaper\\settings.json\n  \
            run-app <path> [options]    Embed an Application wallpaper (.exe or WE folder) behind icons\n    \
              --seconds N               Auto-exit after N seconds\n    \
              --no-tray                 Disable system tray icon\n    \

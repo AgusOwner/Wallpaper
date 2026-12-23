@@ -1,7 +1,7 @@
 //! Built-in zero-DLL hardware-accelerated Video & Image/GIF wallpaper host backed by Windows
 //! Edge WebView2 (`wry`) with streaming HTTP `206 Partial Content` byte-range serving.
 //!
-//! Used automatically when `libmpv-2.dll` is not installed alongside `frame-rust` (e.g. default
+//! Used automatically when `libmpv-2.dll` is not installed alongside `ARGNT Wallpaper` (e.g. default
 //! `.msi` / portable installs) and for static/animated image files (`.png`, `.jpg`, `.webp`, `.gif`).
 
 use std::borrow::Cow;
@@ -114,7 +114,7 @@ fn media_webview_data_dir() -> PathBuf {
     let base = std::env::var_os("LOCALAPPDATA")
         .map(PathBuf::from)
         .unwrap_or_else(std::env::temp_dir);
-    base.join("frame-rust").join("webview-media")
+    base.join("ARGNT Wallpaper").join("webview-media")
 }
 
 /// Returns `true` if `path` has a `.gif` extension.
